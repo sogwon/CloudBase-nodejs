@@ -36,7 +36,7 @@ router.get("/providers", getProviders);
 
 router.post("/oidc/:provider/start", authLimiter, oidcStart);
 router.post("/oidc/:provider/exchange", strictLimiter, oidcExchange);
-
+x
 router.post("/password/signup", strictLimiter, passwordSignup);
 router.post("/password/login", strictLimiter, passwordLogin);
 

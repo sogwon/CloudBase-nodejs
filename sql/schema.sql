@@ -83,7 +83,7 @@ CREATE TABLE IF NOT EXISTS otp_requests (
 CREATE TABLE IF NOT EXISTS auth_providers (
   id INT AUTO_INCREMENT PRIMARY KEY,
   provider_key VARCHAR(64) NOT NULL UNIQUE,
-  protocol ENUM('oidc','oauth2','saml') NOT NULL DEFAULT 'oidc',
+  protocol ENUM('oidc','oauth2','saml','play_games','apple','facebook','x','steam','wechat','qq','line','kakao','telegram','naver','vk','one_store','stove','galaxy_store','huawei','xiaomi') NOT NULL DEFAULT 'oidc',
   issuer VARCHAR(512) NULL,
   discovery_url VARCHAR(512) NULL,
   client_id VARCHAR(512) NOT NULL,

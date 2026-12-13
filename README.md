@@ -9,6 +9,14 @@ User와 Identity를 분리해 계정 연결(linking)을 지원하며, refresh to
   - Email/Password
   - Phone OTP
   - OIDC Provider (Generic, DB 설정 기반 확장)
+  - Google Play Games (server auth code → exchange, Google과 별도 설정)
+  - Sign in with Apple (client_secret JWT, PKCE 지원)
+  - Facebook Login (OAuth 2.0 + Graph API /me)
+  - X (Twitter) Login (OAuth 2.0 + PKCE, users/me)
+  - Steam Login (OpenID 2.0, GetPlayerSummaries 선택)
+  - WeChat / QQ / LINE / Kakao / Telegram (OAuth 2.0 또는 위젯)
+  - Naver / VK (OAuth 2.0)
+  - 원스토어 / 스마일게이트 스토브 / 갤럭시 스토어 / 화웨이 앱갤러리 / 샤오미 (스토어·플랫폼 로그인)
 - 계정 모델
   - `users`(내부 사용자) + `identities`(외부 로그인 식별자) 분리
   - 1명의 User에 여러 Identity 연결 가능
@@ -128,7 +136,8 @@ Base URL: `http://localhost:3000`
 - `POST /v1/auth/link/oidc/:provider/exchange` (Bearer 필요)
 - `DELETE /v1/auth/identities/:identityId` (Bearer 필요)
 
-상세 요청/응답 예시는 `docs/API_GUIDE.md`를 참고하세요.
+- 상세 요청/응답 예시: `docs/API_GUIDE.md`
+- 각 IdP(Google, Apple, 카카오 등) 개발자 등록 방법: `docs/IDP_REGISTRATION_GUIDE.md`
 
 ## 공통 응답 포맷
 
@@ -171,7 +180,8 @@ nodejs-login/
 ├── .env.example            # 환경 변수 예시 (실제 값은 .env)
 ├── README.md
 ├── docs/
-│   └── API_GUIDE.md        # API 상세 가이드 (요청/응답, curl 예시)
+│   ├── API_GUIDE.md           # API 상세 가이드 (요청/응답, curl 예시)
+│   └── IDP_REGISTRATION_GUIDE.md  # IdP별 개발자 등록 및 DB 설정 가이드
 ├── example-web/
 │   └── index.html          # Auth API 테스트용 예제 웹앱 (SaaS 스타일)
 ├── lib/                    # 공통/인증 로직

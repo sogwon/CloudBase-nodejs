@@ -77,6 +77,9 @@ async function oidcStart(req, res) {
       authorizationUrl: authUrl,
       state,
       ...(codeVerifier ? { codeVerifier } : {}),
+      ...(config.protocol === "play_games" || config.protocol === "telegram" || config.protocol === "one_store" || config.protocol === "stove" || config.protocol === "galaxy_store"
+        ? { serverAuthCodeFlow: true }
+        : {}),
     });
   } catch (err) {
     console.error("oidcStart", err);
