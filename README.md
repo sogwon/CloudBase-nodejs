@@ -1,73 +1,73 @@
-# CloudBase 백엔드 (Node.js)
+# CloudBase Backend (Node.js)
 
-Tencent CloudBase에 연결해 MySQL 테이블 목록을 조회하는 백엔드 스크립트입니다.
+A backend script that connects to Tencent CloudBase and lists MySQL tables.
 
-## 요구 사항
+## Requirements
 
 - Node.js 12+
-- CloudBase 환경 ID, Secret ID, Secret Key
+- CloudBase environment ID, Secret ID, and Secret Key
 
-## 설치
+## Installation
 
 ```bash
 npm install
 ```
 
-## 환경 변수
+## Environment Variables
 
-프로젝트 루트에 `.env` 파일을 만들고 아래 값을 채우세요. (`cp .env.example .env` 후 수정)
+Create a `.env` file in the project root and fill in the values below. (Run `cp .env.example .env`, then edit it.)
 
-| 변수 | 설명 |
+| Variable | Description |
 |------|------|
-| `CLOUDBASE_ENV_ID` | CloudBase 환경 ID |
-| `CLOUDBASE_SECRET_ID` / `CLOUDBASE_SECRET_KEY` | Tencent Cloud API Secret (또는 `CLOUDBASE_SECRETID` / `CLOUDBASE_SECRETKEY`) |
+| `CLOUDBASE_ENV_ID` | CloudBase environment ID |
+| `CLOUDBASE_SECRET_ID` / `CLOUDBASE_SECRET_KEY` | Tencent Cloud API Secret (or `CLOUDBASE_SECRETID` / `CLOUDBASE_SECRETKEY`) |
 
-## HTTP 서버 (테이블 목록 API)
+## HTTP Server (Table List API)
 
-MySQL에 직접 연결해 **테이블 목록을 JSON으로 반환**하는 HTTP 서버를 실행할 수 있습니다.
+You can run an HTTP server that connects directly to MySQL and **returns the table list as JSON**.
 
-1. `.env`에 MySQL 연결 정보를 설정 (방법 2와 동일: `CONNECTION_URI` 또는 `DB_HOST`, `DB_USER`, `DB_PASSWORD`)
-2. 서버 실행:
+1. Set the MySQL connection details in `.env` (same as Method 2: `CONNECTION_URI`, or `DB_HOST`, `DB_USER`, `DB_PASSWORD`)
+2. Start the server:
 
 ```bash
 npm start
-# 또는
+# or
 npm run server
 ```
 
-3. 브라우저 또는 curl로 요청:
-   - `GET http://localhost:3000/api/tables` → MySQL 테이블 목록 (JSON)
-   - `GET http://localhost:3000/health` → 헬스 체크
+3. Send a request from a browser or curl:
+   - `GET http://localhost:3000/api/tables` → MySQL table list (JSON)
+   - `GET http://localhost:3000/health` → health check
 
-포트는 환경 변수 `PORT`로 변경 가능 (기본 3000).
+The port can be changed with the `PORT` environment variable (default 3000).
 
-## MySQL 테이블 목록 출력 (CLI)
+## Printing the MySQL Table List (CLI)
 
-### 방법 1: CloudBase Node SDK (데이터 모델)
+### Method 1: CloudBase Node SDK (Data Model)
 
-환경에 **云数据库(MySQL型)** 이 연결되어 있고, 데이터 모델 SDK에서 SQL 실행이 가능한 경우:
+If a **云数据库(MySQL型)** (Cloud Database, MySQL type) is attached to the environment and the data model SDK can run SQL:
 
 ```bash
 npm run list-tables
 ```
 
-CloudBase에 연결한 뒤 `information_schema`를 이용해 현재 데이터베이스의 테이블 목록을 출력합니다.
+It connects to CloudBase and prints the tables of the current database using `information_schema`.
 
-### 방법 2: mysql2 직접 연결
+### Method 2: Direct Connection with mysql2
 
-CloudBase MySQL **내부 네트워크 연결 주소**를 알고 있는 경우:
+If you know the CloudBase MySQL **internal network connection address**:
 
-1. `.env`에 다음 중 하나를 설정  
-   - `CONNECTION_URI=mysql://root:비밀번호@내부주소:3306/tcb`  
-   - 또는 `DB_HOST`, `DB_USER`, `DB_PASSWORD` (선택: `DB_PORT`, `DB_NAME`)
-2. 실행:
+1. Set one of the following in `.env`  
+   - `CONNECTION_URI=mysql://root:PASSWORD@INTERNAL_ADDRESS:3306/tcb`  
+   - or `DB_HOST`, `DB_USER`, `DB_PASSWORD` (optional: `DB_PORT`, `DB_NAME`)
+2. Run:
 
 ```bash
 npm run list-tables:mysql
 ```
 
-## 참고
+## References
 
-- [CloudBase Node SDK 소개](https://docs.cloudbase.net/en/api-reference/server/node-sdk/introduction)
-- [云数据库(MySQL型) 접근 - $runSQL / $runSQLRaw](https://docs.cloudbase.net/en/database/access/tdsql)
-- [Cloud Function에서 MySQL 호출](https://docs.cloudbase.net/en/cloud-function/resource-integration/mysql)
+- [Introduction to the CloudBase Node SDK](https://docs.cloudbase.net/en/api-reference/server/node-sdk/introduction)
+- [Accessing 云数据库(MySQL型) - $runSQL / $runSQLRaw](https://docs.cloudbase.net/en/database/access/tdsql)
+- [Calling MySQL from a Cloud Function](https://docs.cloudbase.net/en/cloud-function/resource-integration/mysql)
